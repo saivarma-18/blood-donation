@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blood Donors</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <header>
+    <h1>BLOOD DONATION MANAGEMENT SYSTEM</h1>
+
+  </header>
+<body>
+  <section>
+    <!-- Search Form -->
+    <form th:action="@{/search}" method="get">
+      <input type="text" name="blood_group" placeholder="Search by blood_group" />
+      <button type="submit">Search</button>
+
+
+      <nav>
+        <a href="/add">ADD NEW DONOR</a>
+      </nav>
+
+    </form>
+
+    <!-- Display Success or Error Messages -->
+    <div th:if="${success}" class="success" th:text="${success}"></div>
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+<h2>DONORS LIST</h2>
+    <!-- Donor List -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>Contact Number</th>
+          <th>Last Donation Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="donor : ${donors}">
+          <td th:text="${donor.id}"></td>
+          <td th:text="${donor.name}"></td>
+          <td th:text="${donor.bloodGroup}"></td>
+          <td th:text="${donor.contactNumber}"></td>
+          <td th:text="${donor.lastDonationDate}"></td>
+          <td>
+            <a th:href="@{'/edit/' + ${donor.id}}">Edit</a> |
+            <a th:href="@{'/delete/' + ${donor.id}}">Delete</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>

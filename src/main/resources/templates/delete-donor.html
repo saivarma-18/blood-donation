@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delete Donor</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Delete Donor</h1>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <section>
+    <p>Are you sure you want to delete donor <span th:text="${donor.name}"></span>?</p>
+
+    <form th:action="@{'/delete/' + ${donor.id}}" method="post">
+      <button type="submit">Yes, Delete</button>
+      <a href="/">Cancel</a>
+    </form>
+  </section>
+  <p> Deleted successfully </p>
+</body>
+</html>
